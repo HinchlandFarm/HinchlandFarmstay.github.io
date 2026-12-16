@@ -1,0 +1,302 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Hinchland Farmstay</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: photo-led single column. Big hero photo, facts strip, then short sections each paired with real photos, closing on a gallery and booking link. */
+:root{
+  --bg:#F2F5EE;
+  --surface:#E6ECDF;
+  --fg:#1B2A21;
+  --muted:#4F6256;
+  --paddock:#2E5B3B;
+  --paddock-fg:#F2F5EE;
+  --sunset:#B5601A;
+  --line:#C8D3BF;
+  --shade:#1B2A21;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#111A14;--surface:#1A261E;--fg:#E8EFE3;--muted:#A5B8A9;--paddock:#8DC29A;--paddock-fg:#0F1A13;
+    --sunset:#EFA25A;--line:#2B3B30;--shade:#0A100C;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111A14;--surface:#1A261E;--fg:#E8EFE3;--muted:#A5B8A9;--paddock:#8DC29A;--paddock-fg:#0F1A13;
+  --sunset:#EFA25A;--line:#2B3B30;--shade:#0A100C;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:800;letter-spacing:-.02em;margin-top:10px}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0}
+a{color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:1080px;margin-inline:auto}
+.eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;font-weight:600;color:var(--sunset)}
+:focus-visible{outline:3px solid var(--sunset);outline-offset:3px;border-radius:4px}
+
+nav{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;padding-block:18px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.15rem;text-decoration:none;letter-spacing:-.01em}
+.links{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.95rem;font-weight:500}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--fg)}
+
+.hero{display:grid;gap:26px;padding-top:24px}
+.hero h1{font-size:clamp(2.8rem,9vw,5.6rem);font-weight:800;letter-spacing:-.035em}
+.hero p.lede{font-size:1.2rem;color:var(--muted);max-width:34em}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;background:var(--paddock);color:var(--paddock-fg);padding:14px 26px;border-radius:999px;font-weight:600;text-decoration:none;font-size:1rem}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--fg);border:1.5px solid var(--line)}
+.ph{border-radius:18px;overflow:hidden;background:var(--surface);margin:0}
+.hero .ph{aspect-ratio:16/8;min-height:220px}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-top:40px;border-block:1px solid var(--line)}
+.fact{padding:20px 16px;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--line)}
+.fact:last-child{border-right:0}
+.fact b{font-family:var(--display);font-size:2rem;font-weight:800;line-height:1}
+.fact span{color:var(--muted);font-size:.92rem}
+
+section{padding-block:72px 0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.copy{display:grid;gap:16px;max-width:62ch}
+.copy p.soft{color:var(--muted)}
+.split .ph{aspect-ratio:4/3}
+
+.grid{display:grid;gap:14px;margin-top:28px}
+.inside{grid-template-columns:repeat(6,minmax(0,1fr))}
+.inside .ph{aspect-ratio:4/3}
+.inside .a{grid-column:span 3}
+.inside .b{grid-column:span 3}
+.inside .c{grid-column:span 2}
+.cap{font-size:.88rem;color:var(--muted);margin-top:8px}
+
+.rooms{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.room .ph{aspect-ratio:3/4}
+.room h3{margin-top:14px}
+.room small{color:var(--muted);font-size:.92rem}
+
+.farm{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 24px}
+.farm .ph{aspect-ratio:4/3}
+.farm h3{margin-top:14px}
+.farm p{color:var(--muted);margin-top:4px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.pair p{color:var(--muted);margin-top:4px}
+
+.band{background:var(--paddock);color:var(--paddock-fg);border-radius:22px;padding:clamp(24px,5vw,48px);margin-top:72px}
+.band .eyebrow{color:var(--paddock-fg);opacity:.75}
+.tick{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 32px}
+.tick li{padding-left:28px;position:relative}
+.tick li::before{content:"";position:absolute;left:3px;top:.5em;width:12px;height:7px;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg)}
+
+.notes{display:grid;gap:14px;margin-top:24px;padding:0;list-style:none;max-width:62ch}
+.notes li{padding:16px 18px;background:var(--surface);border-radius:12px}
+.notes b{font-family:var(--display)}
+
+.gal{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.gal button{all:unset;display:block;cursor:zoom-in;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:var(--surface)}
+.gal button:focus-visible{outline:3px solid var(--sunset);outline-offset:3px}
+.gal img{transition:transform .3s}
+.gal button:hover img{transform:scale(1.04)}
+
+.lb{position:fixed;inset:0;background:rgba(10,16,12,.92);display:flex;align-items:center;justify-content:center;z-index:50;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lb[hidden]{display:none!important}
+.lb img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.lb button{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));background:#F2F5EE;color:#1B2A21;border:0;border-radius:999px;padding:10px 18px;font:600 .95rem var(--body);cursor:pointer}
+
+.book{display:grid;gap:18px;justify-items:start;max-width:46ch}
+.book p{color:var(--muted)}
+footer{margin-top:80px;padding-block:28px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+
+@media (max-width:760px){
+  body{font-size:16px}
+  .split{grid-template-columns:minmax(0,1fr);gap:22px}
+  .fact{border-right:0;border-bottom:1px solid var(--line)}
+  .hero .ph{aspect-ratio:4/3}
+  section{padding-block:56px 0}
+  .inside .a,.inside .b,.inside .c{grid-column:span 6}
+}
+@media (prefers-reduced-motion:reduce){.gal img{transition:none}}
+</style>
+
+<div class="wrap">
+  <nav aria-label="Main">
+    <a class="brand" href="#top">Hinchland Farmstay</a>
+    <div class="links">
+      <a href="#stay">The stay</a>
+      <a href="#sleep">Sleeping</a>
+      <a href="#farm">On the farm</a>
+      <a href="#included">Included</a>
+      <a href="#photos">Photos</a>
+      <a href="#book">Book</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div style="display:grid;gap:18px">
+      <span class="eyebrow">Gidgegannup, Perth Hills · Western Australia</span>
+      <h1>Slow down on the farm.</h1>
+      <p class="lede">A three-bedroom country cottage on hilly farmland, about an hour from Perth. Wrap-around veranda, a wood fire, farm eggs for breakfast and kangaroos in the paddock if you're lucky.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://www.airbnb.com.au/rooms/1794059465152882536" target="_blank" rel="noopener">Check dates and book on Airbnb</a>
+        <a class="btn ghost" href="#photos">See all photos</a>
+      </div>
+    </div>
+    <figure class="ph"><img src="img/exterior-7.jpg" alt="Hinchland Farmstay cottage with its wrap-around veranda, a flowering tree in front and a blue sky overhead"></figure>
+    <div class="facts" aria-label="At a glance">
+      <div class="fact"><b>6</b><span>guests</span></div>
+      <div class="fact"><b>3</b><span>bedrooms</span></div>
+      <div class="fact"><b>4</b><span>beds</span></div>
+      <div class="fact"><b>1</b><span>bathroom, 2 toilets</span></div>
+      <div class="fact"><b>Free</b><span>parking on site</span></div>
+    </div>
+  </header>
+
+  <section id="stay">
+    <div class="split">
+      <div class="copy">
+        <span class="eyebrow">The stay</span>
+        <h2 style="margin-top:0">Room for families and friends to unwind together</h2>
+        <p>Leave the city behind at this peaceful country retreat, set among hilly farmland an hour from Perth. There is plenty of space for families or groups of friends to slow down, reconnect and breathe the country air.</p>
+        <p>Share a meal, explore the countryside, or sit on the wrap-around veranda with a drink while the sun goes down. Mornings are for tea, native birdsong and views across the paddocks and valley.</p>
+        <p class="soft">The living room has a wood fire and a split system, so the cottage is comfortable in every season. Check yourself in with the key safe.</p>
+      </div>
+      <figure class="ph"><img src="img/exterior-3.jpg" alt="The Hinchland Farmstay sign at the entrance, set between timber posts on the grass" loading="lazy"></figure>
+    </div>
+
+    <div class="grid inside" aria-label="Inside the cottage">
+      <figure class="a" style="margin:0"><div class="ph"><img src="img/living-room-2.jpg" alt="Living room with a wood fire, corner lounge and split system" loading="lazy"></div><p class="cap">Living room with the wood fire</p></figure>
+      <figure class="b" style="margin:0"><div class="ph"><img src="img/full-kitchen-1.jpg" alt="Kitchen with a dining table and white tiled splashback" loading="lazy"></div><p class="cap">Kitchen and dining table</p></figure>
+      <figure class="c" style="margin:0"><div class="ph"><img src="img/living-room-1.jpg" alt="Living room with TV and lounge looking out through corner windows" loading="lazy"></div><p class="cap">TV and lounge area</p></figure>
+      <figure class="c" style="margin:0"><div class="ph"><img src="img/dining-area-1.jpg" alt="Dining area with a timber table and upholstered chairs on terracotta tiles" loading="lazy"></div><p class="cap">Dining area</p></figure>
+      <figure class="c" style="margin:0"><div class="ph"><img src="img/full-bathroom-1.jpg" alt="Bathroom with a vanity and terracotta tiled floor" loading="lazy"></div><p class="cap">Bathroom, with a second toilet</p></figure>
+    </div>
+  </section>
+
+  <section id="sleep">
+    <span class="eyebrow">Where you'll sleep</span>
+    <h2>Two queens and a twin room</h2>
+    <div class="grid rooms">
+      <figure class="room" style="margin:0"><div class="ph"><img src="img/bedroom-1.jpg" alt="Bedroom 1 with a queen bed with a timber frame" loading="lazy"></div><h3>Bedroom 1</h3><small>1 queen bed</small></figure>
+      <figure class="room" style="margin:0"><div class="ph"><img src="img/bedroom-2.jpg" alt="Bedroom 2 with a queen bed and French doors" loading="lazy"></div><h3>Bedroom 2</h3><small>1 queen bed</small></figure>
+      <figure class="room" style="margin:0"><div class="ph"><img src="img/bedroom-3.jpg" alt="Bedroom 3 with two single beds and a timber floor" loading="lazy"></div><h3>Bedroom 3</h3><small>2 single beds</small></figure>
+    </div>
+  </section>
+
+  <section id="farm">
+    <span class="eyebrow">On the farm</span>
+    <h2>The animals are part of the stay</h2>
+    <div class="grid farm">
+      <div>
+        <figure class="ph"><img src="img/exterior-6.jpg" alt="Cattle grazing in a paddock beneath gum trees" loading="lazy"></figure>
+        <h3>Cows, sheep and goats</h3>
+        <p>Most times of the year there are animals in the paddocks around the cottage. Guests are welcome to join the evening feed and meet them.</p>
+      </div>
+      <div>
+        <figure class="ph"><img src="img/exterior-11.jpg" alt="Kangaroos standing near a fence line under a large gum tree" loading="lazy"></figure>
+        <h3>Kangaroos at the fence</h3>
+        <p>Look out into the paddocks and valley. If you're lucky you'll spot kangaroos resting.</p>
+      </div>
+      <div>
+        <figure class="ph"><img src="img/exterior-2.jpg" alt="Wrap-around veranda with a dining table and bar stools" loading="lazy"></figure>
+        <h3>A veranda that wraps the house</h3>
+        <p>Lazy mornings with native birds, and a drink as the sun goes down.</p>
+      </div>
+      <div>
+        <figure class="ph"><img src="img/exterior-8.jpg" alt="View across a wooded valley under a clear blue sky" loading="lazy"></figure>
+        <h3>Valley views</h3>
+        <p>Rolling rural views out over the paddocks and the valley beyond.</p>
+      </div>
+    </div>
+    <div class="pair">
+      <div><h3>Firepit under the stars</h3><p>In winter, gather around the firepit, look up and toast marshmallows.</p></div>
+      <div><h3>Games room</h3><p>Table tennis and games outside, with more games inside the house for wet afternoons.</p></div>
+    </div>
+  </section>
+
+  <div class="band" id="included">
+    <span class="eyebrow">Included</span>
+    <h2>Waiting for you when you arrive</h2>
+    <ul class="tick">
+      <li>Farm fresh eggs</li>
+      <li>Home made marmalade</li>
+      <li>Tea, coffee and hot chocolate</li>
+      <li>Wood fire in the living room</li>
+      <li>Split system air conditioning</li>
+      <li>Fully equipped kitchen</li>
+      <li>Wi-Fi and TV</li>
+      <li>Washing machine</li>
+      <li>Free parking on the property</li>
+      <li>Self check-in with key safe</li>
+      <li>Travel cot and high chair on request</li>
+      <li>Wrap-around veranda</li>
+    </ul>
+  </div>
+
+  <section>
+    <span class="eyebrow">Good to know</span>
+    <h2>Before you arrive</h2>
+    <ul class="notes">
+      <li><b>Livestock in the paddocks.</b> Check the signs on the gates. Only enter a paddock when the sign says it has no livestock in it.</li>
+      <li><b>Evening feed.</b> The animals are fed in the evening. Come along and help if you like.</li>
+      <li><b>Travelling with a little one?</b> Ask the host for a travel cot or high chair before your stay.</li>
+    </ul>
+  </section>
+
+  <section id="photos">
+    <span class="eyebrow">Photos</span>
+    <h2>Around the property</h2>
+    <div class="grid gal" id="gal">
+      <button type="button" data-src="img/exterior-10.jpg"><img src="img/exterior-10.jpg" alt="The cottage behind a timber fence and gravel drive" loading="lazy"></button>
+      <button type="button" data-src="img/exterior-4.jpg"><img src="img/exterior-4.jpg" alt="Autumn-coloured tree in front of the cottage" loading="lazy"></button>
+      <button type="button" data-src="img/exterior-1.jpg"><img src="img/exterior-1.jpg" alt="The cottage seen from the driveway on a cloudy day" loading="lazy"></button>
+      <button type="button" data-src="img/exterior-5.jpg"><img src="img/exterior-5.jpg" alt="Tree-lined driveway at golden hour with the farm sign ahead" loading="lazy"></button>
+      <button type="button" data-src="img/exterior-9.jpg"><img src="img/exterior-9.jpg" alt="Red gravel track beside a green lawn and gum trees" loading="lazy"></button>
+      <button type="button" data-src="img/exterior-13.jpg"><img src="img/exterior-13.jpg" alt="A goanna on the red dirt track" loading="lazy"></button>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="book">
+      <span class="eyebrow">Hosted by Louise</span>
+      <h2 style="margin-top:0">Ready for some country air?</h2>
+      <p>Bookings, exact pricing and availability are handled through Airbnb. Add your dates there to see the total for your group.</p>
+      <a class="btn" href="https://www.airbnb.com.au/rooms/1794059465152882536" target="_blank" rel="noopener">View Hinchland Farmstay on Airbnb</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Hinchland Farmstay, Gidgegannup, Western Australia</span>
+    <span>Short-term rental registration STRA60834MWYK505</span>
+  </footer>
+</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <img id="lbimg" alt="">
+  <button type="button" id="lbclose">Close</button>
+</div>
+
+<script>
+(function(){
+  var lb=document.getElementById('lb'),img=document.getElementById('lbimg'),close=document.getElementById('lbclose'),last=null;
+  function open(src,alt,from){img.src=src;img.alt=alt||'';lb.hidden=false;last=from;close.focus();}
+  function shut(){lb.hidden=true;img.removeAttribute('src');if(last)last.focus();}
+  document.getElementById('gal').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    var i=b.querySelector('img');open(b.getAttribute('data-src'),i&&i.alt,b);
+  });
+  close.addEventListener('click',shut);
+  lb.addEventListener('click',function(e){if(e.target===lb)shut();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)shut();});
+})();
+</script>
+
+</body></html>
